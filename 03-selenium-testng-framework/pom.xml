@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+============================================================================
+MAVEN POM - SELENIUM TESTNG FRAMEWORK
+============================================================================
+
+Arquivo de configuração do Maven que define:
+- Dependências do projeto (Selenium, TestNG, etc)
+- Plugins de build e execução
+- Configurações de compilação
+
+@author Isaac Meneguini Albuquerque
+@version 1.0.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- ================================================================== -->
+    <!-- IDENTIFICAÇÃO DO PROJETO                                          -->
+    <!-- ================================================================== -->
+    <groupId>com.qaframework</groupId>
+    <artifactId>selenium-testng-framework</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    
+    <name>Selenium TestNG Framework</name>
+    <description>Framework de automação web com Selenium e TestNG</description>
+    
+    <!-- ================================================================== -->
+    <!-- PROPRIEDADES                                                       -->
+    <!-- ================================================================== -->
+    <properties>
+        <!-- Versão do Java -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        
+        <!-- Versões das dependências -->
+        <selenium.version>4.16.0</selenium.version>
+        <testng.version>7.8.0</testng.version>
+        <webdrivermanager.version>5.6.2</webdrivermanager.version>
+        <extentreports.version>5.1.1</extentreports.version>
+        <log4j.version>2.22.0</log4j.version>
+    </properties>
+    
+    <!-- ================================================================== -->
+    <!-- DEPENDÊNCIAS                                                       -->
+    <!-- ================================================================== -->
+    <dependencies>
+        
+        <!-- ============================================================== -->
+        <!-- SELENIUM WEBDRIVER                                             -->
+        <!-- ============================================================== -->
+        <!--
+        Selenium é a biblioteca principal para automação de browsers.
+        Permite controlar Chrome, Firefox, Edge, Safari programaticamente.
+        -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+        </dependency>
+        
+        <!-- ============================================================== -->
+        <!-- TESTNG                                                         -->
+        <!-- ============================================================== -->
+        <!--
+        TestNG é um framework de testes inspirado no JUnit, mas com
+        funcionalidades adicionais:
+        - Data Providers para testes data-driven
+        - Grupos de testes
+        - Dependências entre testes
+        - Execução paralela
+        - Relatórios detalhados
+        -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- ============================================================== -->
+        <!-- WEBDRIVERMANAGER                                               -->
+        <!-- ============================================================== -->
+        <!--
+        WebDriverManager automatiza o download e configuração dos
+        drivers de browser (chromedriver, geckodriver, etc).
+        Elimina a necessidade de baixar drivers manualmente.
+        -->
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdrivermanager.version}</version>
+        </dependency>
+        
+        <!-- ============================================================== -->
+        <!-- EXTENT REPORTS                                                 -->
+        <!-- ============================================================== -->
+        <!--
+        ExtentReports gera relatórios HTML bonitos e interativos
+        com gráficos, screenshots e logs detalhados.
+        -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>${extentreports.version}</version>
+        </dependency>
+        
+        <!-- ============================================================== -->
+        <!-- LOG4J (Logging)                                                -->
+        <!-- ============================================================== -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+        
+    </dependencies>
+    
+    <!-- ================================================================== -->
+    <!-- BUILD                                                              -->
+    <!-- ================================================================== -->
+    <build>
+        <plugins>
+            <!-- Maven Surefire Plugin para executar testes -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.2</version>
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
+            </plugin>
+            
+            <!-- Maven Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    
+</project>

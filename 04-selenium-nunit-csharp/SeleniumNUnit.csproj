@@ -1,0 +1,117 @@
+<!--
+============================================================================
+C# PROJECT FILE - SELENIUM NUNIT FRAMEWORK
+============================================================================
+
+Arquivo de projeto .NET que define:
+- Versão do SDK e framework
+- Dependências NuGet
+- Configurações de build
+
+@author Isaac Meneguini Albuquerque
+@version 1.0.0
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ================================================================== -->
+  <!-- CONFIGURAÇÕES DO PROJETO                                          -->
+  <!-- ================================================================== -->
+  <PropertyGroup>
+    <!-- .NET 8 (LTS) - Versão mais recente com suporte de longo prazo -->
+    <TargetFramework>net8.0</TargetFramework>
+    
+    <!-- Habilita nullable reference types (C# moderno) -->
+    <Nullable>enable</Nullable>
+    
+    <!-- Gera arquivo XML de documentação -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    
+    <!-- Indica que é um projeto de testes -->
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- ================================================================== -->
+  <!-- DEPENDÊNCIAS NUGET                                                -->
+  <!-- ================================================================== -->
+  <ItemGroup>
+    
+    <!-- ============================================================== -->
+    <!-- NUNIT - Framework de Testes                                    -->
+    <!-- ============================================================== -->
+    <!--
+    NUnit é um dos frameworks de teste mais populares para .NET.
+    Alternativas: xUnit, MSTest
+    -->
+    <PackageReference Include="NUnit" Version="4.0.1" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
+    <PackageReference Include="NUnit.Analyzers" Version="3.10.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+    
+    <!-- ============================================================== -->
+    <!-- SELENIUM WEBDRIVER                                             -->
+    <!-- ============================================================== -->
+    <!--
+    Selenium.WebDriver: Biblioteca principal para automação de browsers
+    Selenium.Support: Utilitários extras (WebDriverWait, SelectElement)
+    -->
+    <PackageReference Include="Selenium.WebDriver" Version="4.16.2" />
+    <PackageReference Include="Selenium.Support" Version="4.16.2" />
+    
+    <!-- ============================================================== -->
+    <!-- WEBDRIVER MANAGER                                              -->
+    <!-- ============================================================== -->
+    <!--
+    Automatiza download e configuração de drivers de browser.
+    -->
+    <PackageReference Include="WebDriverManager" Version="2.17.2" />
+    
+    <!-- ============================================================== -->
+    <!-- FLUENT ASSERTIONS                                              -->
+    <!-- ============================================================== -->
+    <!--
+    Biblioteca para assertions mais legíveis e expressivas.
+    Exemplo: result.Should().Be(expected).And.BePositive();
+    -->
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+    
+    <!-- ============================================================== -->
+    <!-- EXTENT REPORTS                                                 -->
+    <!-- ============================================================== -->
+    <!--
+    Gera relatórios HTML bonitos e interativos.
+    -->
+    <PackageReference Include="ExtentReports" Version="5.0.2" />
+    
+    <!-- ============================================================== -->
+    <!-- MICROSOFT TEST SDK                                             -->
+    <!-- ============================================================== -->
+    <!--
+    Necessário para integração com Visual Studio e dotnet test.
+    -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    
+    <!-- ============================================================== -->
+    <!-- CONFIGURAÇÃO                                                    -->
+    <!-- ============================================================== -->
+    <!--
+    Para ler appsettings.json
+    -->
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    
+  </ItemGroup>
+
+  <!-- ================================================================== -->
+  <!-- ARQUIVOS DE CONTEÚDO                                              -->
+  <!-- ================================================================== -->
+  <ItemGroup>
+    <!-- Copia appsettings.json para o diretório de output -->
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

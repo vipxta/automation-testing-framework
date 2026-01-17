@@ -1,0 +1,228 @@
+/**
+ * ============================================================================
+ * JENKINSFILE - CI/CD TEST PIPELINE
+ * ============================================================================
+ *
+ * Pipeline declarativo para execução de testes automatizados.
+ *
+ * ESTRUTURA:
+ * - agent: Onde executa (any, docker, label)
+ * - environment: Variáveis de ambiente
+ * - stages: Estágios do pipeline
+ * - post: Ações pós-execução
+ *
+ * @author Isaac Meneguini Albuquerque
+ * @version 1.0.0
+ */
+
+pipeline {
+    // Define onde o pipeline executa
+    agent any
+    
+    // Ferramentas necessárias
+    tools {
+        maven 'Maven-3.9'
+        jdk 'JDK-17'
+    }
+    
+    // Variáveis de ambiente
+    environment {
+        // Credenciais (armazenadas no Jenkins)
+        BROWSERSTACK_CREDENTIALS = credentials('browserstack-credentials')
+        SLACK_WEBHOOK = credentials('slack-webhook')
+        
+        // Configurações
+        TEST_ENVIRONMENT = 'staging'
+        BROWSER = 'chrome'
+        HEADLESS = 'true'
+    }
+    
+    // Parâmetros para execução manual
+    parameters {
+        choice(
+            name: 'TEST_TYPE',
+            choices: ['smoke', 'regression', 'all'],
+            description: 'Tipo de teste a executar'
+        )
+        booleanParam(
+            name: 'RUN_PARALLEL',
+            defaultValue: true,
+            description: 'Executar testes em paralelo'
+        )
+        string(
+            name: 'BROWSER',
+            defaultValue: 'chrome',
+            description: 'Browser para testes E2E'
+        )
+    }
+    
+    // Opções do pipeline
+    options {
+        // Timeout global
+        timeout(time: 1, unit: 'HOURS')
+        
+        // Descarta builds antigos
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        
+        // Timestamps nos logs
+        timestamps()
+        
+        // Não permite execuções simultâneas
+        disableConcurrentBuilds()
+    }
+    
+    // Triggers automáticos
+    triggers {
+        // Executa a cada commit (requer webhook)
+        pollSCM('H/5 * * * *')
+        
+        // Executa diáriamente
+        cron('H 6 * * *')
+    }
+    
+    // =========================================================================
+    // STAGES
+    // =========================================================================
+    stages {
+        
+        // Stage 1: Checkout
+        stage('Checkout') {
+            steps {
+                echo '📥 Cloning repository...'
+                checkout scm
+                
+                // Salva informações do commit
+                script {
+                    env.GIT_COMMIT_SHORT = sh(
+                        script: 'git rev-parse --short HEAD',
+                        returnStdout: true
+                    ).trim()
+                }
+            }
+        }
+        
+        // Stage 2: Build
+        stage('Build') {
+            steps {
+                echo '🛠️ Building project...'
+                sh 'mvn clean compile -DskipTests'
+            }
+        }
+        
+        // Stage 3: Testes Unitários
+        stage('Unit Tests') {
+            steps {
+                echo '🧪 Running unit tests...'
+                sh 'mvn test -Dtest=*UnitTest'
+            }
+            post {
+                always {
+                    // Publica resultados JUnit
+                    junit '**/target/surefire-reports/*.xml'
+                }
+            }
+        }
+        
+        // Stage 4: Testes E2E (paralelo por browser)
+        stage('E2E Tests') {
+            parallel {
+                stage('Chrome') {
+                    when {
+                        expression { params.BROWSER == 'chrome' || params.BROWSER == 'all' }
+                    }
+                    steps {
+                        echo '🌐 Running E2E tests on Chrome...'
+                        sh '''
+                            mvn test \
+                                -Dtest=*E2ETest \
+                                -Dbrowser=chrome \
+                                -Dheadless=${HEADLESS}
+                        '''
+                    }
+                }
+                stage('Firefox') {
+                    when {
+                        expression { params.BROWSER == 'firefox' || params.BROWSER == 'all' }
+                    }
+                    steps {
+                        echo '🦊 Running E2E tests on Firefox...'
+                        sh '''
+                            mvn test \
+                                -Dtest=*E2ETest \
+                                -Dbrowser=firefox \
+                                -Dheadless=${HEADLESS}
+                        '''
+                    }
+                }
+            }
+        }
+        
+        // Stage 5: Testes de API
+        stage('API Tests') {
+            steps {
+                echo '📡 Running API tests...'
+                sh '''
+                    newman run collections/api_tests.json \
+                        -e environments/${TEST_ENVIRONMENT}.json \
+                        -r cli,junit \
+                        --reporter-junit-export results/api-results.xml
+                '''
+            }
+            post {
+                always {
+                    junit 'results/api-results.xml'
+                }
+            }
+        }
+        
+        // Stage 6: Relatórios
+        stage('Reports') {
+            steps {
+                echo '📊 Generating reports...'
+                
+                // Allure Report
+                allure([
+                    includeProperties: false,
+                    jdk: '',
+                    properties: [],
+                    reportBuildPolicy: 'ALWAYS',
+                    results: [[path: 'target/allure-results']]
+                ])
+            }
+        }
+    }
+    
+    // =========================================================================
+    // POST ACTIONS
+    // =========================================================================
+    post {
+        always {
+            echo '🧹 Cleaning up...'
+            cleanWs()
+        }
+        
+        success {
+            echo '✅ Pipeline succeeded!'
+            slackSend(
+                color: 'good',
+                message: "✅ Build #${BUILD_NUMBER} succeeded\n${env.BUILD_URL}"
+            )
+        }
+        
+        failure {
+            echo '❌ Pipeline failed!'
+            slackSend(
+                color: 'danger',
+                message: "❌ Build #${BUILD_NUMBER} failed\n${env.BUILD_URL}"
+            )
+        }
+        
+        unstable {
+            echo '⚠️ Pipeline unstable (some tests failed)'
+            slackSend(
+                color: 'warning',
+                message: "⚠️ Build #${BUILD_NUMBER} unstable\n${env.BUILD_URL}"
+            )
+        }
+    }
+}

@@ -1,0 +1,77 @@
+# ============================================================================
+# APPIUM DESIRED CAPABILITIES
+# ============================================================================
+#
+# Arquivo de configuração com Desired Capabilities para diferentes dispositivos.
+# Permite fácil troca entre emuladores/dispositivos.
+#
+# @author Isaac Meneguini Albuquerque
+# ============================================================================
+
+# Android Emulator (Local)
+android_emulator:
+  platformName: Android
+  platformVersion: "13.0"
+  deviceName: Android Emulator
+  automationName: UiAutomator2
+  appPackage: com.saucelabs.mydemoapp.rn
+  appActivity: com.saucelabs.mydemoapp.rn.MainActivity
+  noReset: true
+  autoGrantPermissions: true
+  newCommandTimeout: 300
+
+# Android Device Real (Local)
+android_device:
+  platformName: Android
+  platformVersion: "14.0"
+  deviceName: Samsung Galaxy S23
+  udid: XXXXXXXXX  # Substituir pelo UDID real
+  automationName: UiAutomator2
+  appPackage: com.saucelabs.mydemoapp.rn
+  appActivity: com.saucelabs.mydemoapp.rn.MainActivity
+  noReset: true
+
+# iOS Simulator (Local)
+ios_simulator:
+  platformName: iOS
+  platformVersion: "17.0"
+  deviceName: iPhone 15
+  automationName: XCUITest
+  bundleId: com.saucelabs.mydemoapp.rn
+  noReset: true
+  newCommandTimeout: 300
+
+# iOS Device Real (Local)
+ios_device:
+  platformName: iOS
+  platformVersion: "17.0"
+  deviceName: iPhone
+  udid: XXXXXXXXX  # Substituir pelo UDID real
+  automationName: XCUITest
+  bundleId: com.saucelabs.mydemoapp.rn
+  noReset: true
+
+# BrowserStack Android
+browserstack_android:
+  platformName: Android
+  platformVersion: "13.0"
+  deviceName: Samsung Galaxy S23
+  app: bs://<app_url>  # Substituir pela URL do app no BrowserStack
+  bstack:options:
+    userName: ${BROWSERSTACK_USERNAME}
+    accessKey: ${BROWSERSTACK_ACCESS_KEY}
+    projectName: Mobile Automation
+    buildName: Android Build
+    sessionName: Login Tests
+
+# Sauce Labs Android
+saucelabs_android:
+  platformName: Android
+  appium:platformVersion: "13.0"
+  appium:deviceName: Samsung Galaxy S23
+  appium:app: storage:filename=app.apk
+  sauce:options:
+    username: ${SAUCE_USERNAME}
+    accessKey: ${SAUCE_ACCESS_KEY}
+    name: Login Tests
+    build: Mobile Automation Build

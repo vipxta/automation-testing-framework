@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+============================================================================
+TESTNG SUITE CONFIGURATION
+============================================================================
+
+Este arquivo define a suite de testes TestNG.
+
+ELEMENTOS PRINCIPAIS:
+- suite: Container principal, define configurações globais
+- test: Agrupa classes de teste relacionadas
+- classes/class: Especifica as classes a serem executadas
+- methods: Especifica métodos específicos (opcional)
+
+ATRIBUTOS DA SUITE:
+- name: Nome da suite (aparece no relatório)
+- parallel: Método de paralelismo (methods, tests, classes, instances)
+- thread-count: Número de threads paralelas
+- verbose: Nível de log (0-10)
+
+@author Isaac Meneguini Albuquerque
+-->
+<suite name="Selenium TestNG Suite" parallel="methods" thread-count="3" verbose="2">
+    
+    <!-- ================================================================== -->
+    <!-- LISTENERS                                                          -->
+    <!-- ================================================================== -->
+    <!--
+    Listeners são classes que "escutam" eventos do TestNG.
+    Usados para gerar relatórios customizados, retry logic, etc.
+    -->
+    <listeners>
+        <!-- ExtentReports listener para relatórios bonitos -->
+        <!-- <listener class-name="com.qaframework.listeners.ExtentReportListener"/> -->
+    </listeners>
+    
+    <!-- ================================================================== -->
+    <!-- PARÂMETROS GLOBAIS                                                 -->
+    <!-- ================================================================== -->
+    <!--
+    Parâmetros podem ser acessados nos testes via @Parameters
+    Útil para configurar ambiente, browser, etc.
+    -->
+    <parameter name="browser" value="chrome"/>
+    <parameter name="environment" value="staging"/>
+    <parameter name="baseUrl" value="https://www.saucedemo.com"/>
+    
+    <!-- ================================================================== -->
+    <!-- SMOKE TESTS                                                        -->
+    <!-- ================================================================== -->
+    <!--
+    Smoke tests são testes rápidos que verificam funcionalidades críticas.
+    Executados primeiro para validar se o build é estável.
+    -->
+    <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.LoginTest"/>
+        </classes>
+    </test>
+    
+    <!-- ================================================================== -->
+    <!-- LOGIN TESTS                                                        -->
+    <!-- ================================================================== -->
+    <test name="Login Tests">
+        <classes>
+            <class name="tests.LoginTest">
+                <!-- Opcional: especificar métodos específicos -->
+                <methods>
+                    <include name="testLoginWithValidCredentials"/>
+                    <include name="testLoginWithInvalidUsername"/>
+                    <include name="testLoginWithLockedUser"/>
+                    <include name="testEmptyUsername"/>
+                    <include name="testEmptyPassword"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <!-- ================================================================== -->
+    <!-- DATA DRIVEN TESTS                                                  -->
+    <!-- ================================================================== -->
+    <test name="Data Driven Tests">
+        <classes>
+            <class name="tests.LoginTest">
+                <methods>
+                    <include name="testInvalidLogin"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+</suite>

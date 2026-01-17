@@ -1,0 +1,29 @@
+{
+  "browsers": ["chrome"],
+  "src": "tests/**/*.test.ts",
+  "screenshots": {
+    "path": "screenshots",
+    "takeOnFails": true,
+    "fullPage": true
+  },
+  "reporter": [
+    {
+      "name": "spec"
+    },
+    {
+      "name": "html",
+      "output": "reports/report.html"
+    }
+  ],
+  "concurrency": 3,
+  "selectorTimeout": 10000,
+  "assertionTimeout": 5000,
+  "pageLoadTimeout": 30000,
+  "speed": 1,
+  "stopOnFirstFail": false,
+  "skipJsErrors": false,
+  "quarantineMode": {
+    "successThreshold": 1,
+    "attemptLimit": 3
+  }
+}

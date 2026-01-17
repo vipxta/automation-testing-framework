@@ -1,0 +1,6 @@
+# BrowserStack Cloud Testing - Dependencies
+
+selenium>=4.16.0
+pytest>=7.4.0
+pytest-html>=4.1.0
+python-dotenv>=1.0.0

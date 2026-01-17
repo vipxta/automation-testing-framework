@@ -1,0 +1,24 @@
+# ============================================================================
+# ROBOT FRAMEWORK SUITE - DEPENDENCIES
+# ============================================================================
+
+# Robot Framework - Framework principal
+robotframework>=7.0
+
+# SeleniumLibrary - Automação web
+robotframework-seleniumlibrary>=6.2.0
+
+# Browser Library - Alternativa moderna ao SeleniumLibrary
+robotframework-browser>=18.0.0
+
+# Requests Library - Testes de API
+robotframework-requests>=0.9.5
+
+# Pabot - Execução paralela
+robotframework-pabot>=2.16.0
+
+# DataDriver - Testes data-driven
+robotframework-datadriver>=1.10.0
+
+# Faker - Geração de dados falsos
+Faker>=22.0.0

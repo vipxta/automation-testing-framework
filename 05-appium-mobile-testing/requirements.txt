@@ -1,0 +1,34 @@
+# ============================================================================
+# APPIUM MOBILE TESTING - DEPENDENCIES
+# ============================================================================
+# 
+# Dependências Python para automação mobile com Appium.
+# Instale com: pip install -r requirements.txt
+#
+# @author Isaac Meneguini Albuquerque
+# ============================================================================
+
+# Appium Python Client - Biblioteca principal para conectar ao servidor Appium
+# Extende o Selenium WebDriver com funcionalidades mobile
+Appium-Python-Client>=3.1.0
+
+# Selenium - Base do Appium, fornece WebDriver
+selenium>=4.16.0
+
+# Pytest - Framework de testes
+pytest>=7.4.0
+
+# Pytest HTML - Gera relatórios HTML
+pytest-html>=4.1.0
+
+# Pytest XDist - Execução paralela de testes
+pytest-xdist>=3.5.0
+
+# Allure Pytest - Integração com Allure Reports
+allure-pytest>=2.13.0
+
+# PyYAML - Para arquivos de configuração YAML
+PyYAML>=6.0.1
+
+# Python Dotenv - Variáveis de ambiente
+python-dotenv>=1.0.0

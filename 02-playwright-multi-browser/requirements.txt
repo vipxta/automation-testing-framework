@@ -1,0 +1,12 @@
+# Playwright Multi-Browser Testing - Dependencies
+# Para projetos Node.js/TypeScript, use package.json
+
+# Este arquivo documenta as dependências:
+# @playwright/test: ^1.40.0
+# typescript: ^5.3.0
+# @types/node: ^20.0.0
+
+# Instalação via npm:
+# npm init -y
+# npm install -D @playwright/test typescript @types/node
+# npx playwright install
