@@ -1,37 +1,124 @@
 # 🌶️ Sauce Labs Cross-Platform Testing
 
 [![Sauce Labs](https://img.shields.io/badge/Sauce%20Labs-E2231A?logo=saucelabs&logoColor=white)](https://saucelabs.com)
-[![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white)](https://selenium.dev)
 [![Appium](https://img.shields.io/badge/Appium-663399?logo=appium&logoColor=white)](https://appium.io)
 
-## 📋 Descrição
-
-Testes cross-platform em **Sauce Labs** com suporte a Web (Selenium) e Mobile (Appium). Sauce Labs oferece execução paralela em centenas de combinações de browser/OS.
+Testes cross-platform em nuvem com Sauce Labs para Web e Mobile.
 
 ---
 
-## 🚀 Features
+## 💰 Licença e Preços
 
-- ✅ **Virtual Machines** - VMs para Web testing
-- ✅ **Real Devices** - Dispositivos reais mobile
-- ✅ **Parallel Execution** - Execução massiva paralela
-- ✅ **Video Recording** - Gravação automática
-- ✅ **Screenshots** - Captura de tela
-- ✅ **Network Logs** - HAR files
-- ✅ **Visual Testing** - Screener
+| Plano | Preço | Recursos |
+|-------|-------|----------|
+| **Free Trial** | ✅ Gratuito | Trial limitado |
+| **Free Open Source** | ✅ Gratuito | Para projetos OSS |
+| **Team** | 💲 $149/mês | 3 parallel, 120 min VMs |
+| **Enterprise** | 💲 Sob consulta | Customizado |
+
+> **Boa notícia**: Sauce Labs oferece **plano gratuito para projetos open source**! Solicite em [saucelabs.com/open-source](https://saucelabs.com/open-source)
 
 ---
 
-## 📦 Quick Start
+## 🆓 Alternativas Gratuitas
+
+| Ferramenta | Licença | Recursos |
+|------------|---------|----------|
+| **[Selenium Grid](https://selenium.dev/documentation/grid)** | ✅ Gratuito | Self-hosted |
+| **[Selenoid](https://aerokube.com/selenoid)** | ✅ Gratuito | Docker-based |
+| **[Appium](https://appium.io)** | ✅ Gratuito | Mobile local |
+| **[LambdaTest](https://lambdatest.com)** | Freemium | 60 min/mês grátis |
+| **[TestingBot](https://testingbot.com)** | 💲 $29/mês | Mais barato |
+
+### Montar Ambiente Local (100% Gratuito)
 
 ```bash
-# Configurar credenciais
+# Selenium Grid com Docker
+docker run -d -p 4444:4444 selenium/standalone-chrome
+
+# Appium para mobile
+npm install -g appium
+appium
+```
+
+---
+
+## 📋 Pré-requisitos
+
+- Conta no Sauce Labs
+- Username e Access Key
+- Selenium/Appium configurado
+
+---
+
+## 🛠️ Configuração
+
+### 1. Obter Credenciais
+
+1. Acesse [saucelabs.com](https://saucelabs.com)
+2. Crie uma conta (free trial ou open source)
+3. Vá em Account > User Settings
+4. Copie Username e Access Key
+
+### 2. Variáveis de Ambiente
+
+```bash
 export SAUCE_USERNAME="your_username"
 export SAUCE_ACCESS_KEY="your_access_key"
-
-# Executar testes
-pytest tests/ --sauce
 ```
+
+---
+
+## 🚀 Execução
+
+### Web Testing
+
+```javascript
+const { Builder } = require('selenium-webdriver');
+
+const capabilities = {
+  browserName: 'chrome',
+  browserVersion: 'latest',
+  platformName: 'Windows 11',
+  'sauce:options': {
+    username: process.env.SAUCE_USERNAME,
+    accessKey: process.env.SAUCE_ACCESS_KEY,
+    name: 'My Test'
+  }
+};
+
+const driver = new Builder()
+  .usingServer('https://ondemand.us-west-1.saucelabs.com/wd/hub')
+  .withCapabilities(capabilities)
+  .build();
+```
+
+### Mobile Testing (Appium)
+
+```javascript
+const capabilities = {
+  platformName: 'Android',
+  'appium:deviceName': 'Google Pixel 6',
+  'appium:platformVersion': '13',
+  'appium:app': 'storage:filename=myapp.apk',
+  'sauce:options': {
+    username: process.env.SAUCE_USERNAME,
+    accessKey: process.env.SAUCE_ACCESS_KEY
+  }
+};
+```
+
+---
+
+## 🎯 Funcionalidades
+
+- ✅ 2000+ browser/OS combinations
+- ✅ Real mobile devices
+- ✅ Emulators/Simulators
+- ✅ Sauce Connect (local testing)
+- ✅ Visual testing
+- ✅ Error reporting
+- ✅ CI/CD integration
 
 ---
 
@@ -39,11 +126,22 @@ pytest tests/ --sauce
 
 ```
 18-sauce-labs-crossplatform/
-├── tests/
-│   ├── test_web.py         # Testes web
-│   └── test_mobile.py      # Testes mobile
 ├── config/
-│   └── capabilities.py     # Capabilities
-├── requirements.txt
+│   ├── sauce.yml
+│   └── capabilities/
+│       ├── web.json
+│       └── mobile.json
+├── tests/
+│   ├── web/
+│   └── mobile/
+├── package.json
 └── README.md
 ```
+
+---
+
+## 👤 Autor
+
+**Isaac Meneguini Albuquerque**
+- 📧 isaacmeneguini@gmail.com
+- 💼 [LinkedIn](https://www.linkedin.com/in/isaac-meneguini-albuquerque/)
