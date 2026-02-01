@@ -83,8 +83,8 @@
 **Isaac Meneguini Albuquerque**  
 QA Engineer | SDET | Test Automation Specialist
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?logo=linkedin&logoColor=white)](https://linkedin.com/in/isaacmalbuquerque)
-[![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:isaac.m.albuquerque@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/isaac-meneguini-albuquerque/)
+[![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:isaacmeneguini@gmail.com)
 
 ---
 
